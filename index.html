@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIBIRO — Sistem Birokrasi Pintar UPN Veteran Jawa Timur</title>
+  <meta name="description" content="SIBIRO adalah asisten AI birokrasi UPN Veteran Jawa Timur yang menerjemahkan dokumen kampus rumit menjadi panduan praktis yang mudah dipahami mahasiswa." />
+  <meta name="keywords" content="SIBIRO, UPN, chatbot kampus, birokrasi, AI, mahasiswa, beasiswa, PMW" />
+  <meta property="og:title" content="SIBIRO — Asisten Birokrasi Pintar UPN" />
+  <meta property="og:description" content="AI yang menerjemahkan aturan kampus menjadi bahasa yang mudah dipahami." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style-extra.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#00D68F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">SIBIRO</span>
+        <span class="logo-badge">AI</span>
+      </div>
+      <div class="nav-links">
+        <a href="#home" class="nav-link active">Beranda</a>
+        <a href="#how-it-works" class="nav-link">Cara Kerja</a>
+        <a href="#chat" class="nav-link">Chat</a>
+        <a href="#documents" class="nav-link">Dokumen</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-ghost" onclick="showChat()">Login</button>
+        <button class="btn-primary" onclick="showChat()">Mulai Obrolan</button>
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home" class="mobile-link" onclick="toggleMobileMenu()">Beranda</a>
+      <a href="#how-it-works" class="mobile-link" onclick="toggleMobileMenu()">Cara Kerja</a>
+      <a href="#chat" class="mobile-link" onclick="toggleMobileMenu()">Chat</a>
+      <a href="#documents" class="mobile-link" onclick="toggleMobileMenu()">Dokumen</a>
+      <button class="btn-primary mobile-cta" onclick="showChat()">Mulai Obrolan</button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 1: LANDING PAGE
+  ═══════════════════════════════════════ -->
+  <section class="hero" id="home">
+    <!-- Floating blob backgrounds -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="hero-container">
+      <div class="hero-content" data-aos="fade-right">
+        <div class="hero-badge" data-aos="fade-down" data-aos-delay="100">
+          <span class="badge-dot"></span>
+          <span>AI Aktif • UPN Veteran Jawa Timur</span>
+        </div>
+
+        <h1 class="hero-title" data-aos="fade-up" data-aos-delay="200">
+          Bingung Baca<br />
+          <span class="gradient-text">Aturan Kampus?</span><br />
+          Biar <span class="highlight-text">SIBIRO</span><br />
+          yang Jelasin.
+        </h1>
+
+        <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="350">
+          Asisten AI birokrasi UPN Veteran Jawa Timur yang menerjemahkan
+          dokumen kampus rumit menjadi <strong>panduan praktis yang mudah dipahami</strong> mahasiswa.
+        </p>
+
+        <div class="hero-actions" data-aos="fade-up" data-aos-delay="450">
+          <button class="btn-primary btn-large" id="ctaMain" onclick="showChat()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Mulai Obrolan Sekarang
+          </button>
+          <button class="btn-outline btn-large" onclick="scrollToSection('how-it-works')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <polygon points="5 3 19 12 5 21 5 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Lihat Cara Kerja
+          </button>
+        </div>
+
+        <div class="hero-stats" data-aos="fade-up" data-aos-delay="550">
+          <div class="stat-item">
+            <span class="stat-number">2.4K+</span>
+            <span class="stat-label">Pertanyaan Dijawab</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">47</span>
+            <span class="stat-label">Dokumen Resmi</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">Selalu Siap</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-aos="fade-left" data-aos-delay="300">
+        <div class="hero-image-wrapper">
+          <div class="image-glow"></div>
+          <img src="hero_illustration.png" alt="SIBIRO AI Assistant" class="hero-image" />
+          <!-- Floating cards -->
+          <div class="float-card float-card-1" data-aos="fade-left" data-aos-delay="600">
+            <div class="float-card-icon">✅</div>
+            <div class="float-card-content">
+              <span class="float-card-title">Panduan PMW</span>
+              <span class="float-card-sub">AI Indexed</span>
+            </div>
+          </div>
+          <div class="float-card float-card-2" data-aos="fade-right" data-aos-delay="700">
+            <div class="float-card-icon">🧠</div>
+            <div class="float-card-content">
+              <span class="float-card-title">NLP Processing</span>
+              <span class="float-card-sub">Real-time</span>
+            </div>
+          </div>
+          <div class="float-card float-card-3" data-aos="fade-left" data-aos-delay="800">
+            <div class="float-card-icon">💬</div>
+            <div class="float-card-content">
+              <span class="float-card-title">Jawaban Instan</span>
+              <span class="float-card-sub">&lt; 2 detik</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Cards -->
+    <div class="features-grid" id="features">
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-icon">⚡</div>
+        <h3>Bahasa Santai & To-the-Point</h3>
+        <p>Aturan kampus diubah jadi bahasa yang kamu mengerti tanpa jargon formal yang membingungkan.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-icon">📚</div>
+        <h3>Berdasarkan Dokumen Resmi</h3>
+        <p>Setiap jawaban didukung sumber resmi — SK Rektor, SOP, Panduan Beasiswa, dan lainnya.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-icon">🕒</div>
+        <h3>Siap Membantu 24/7</h3>
+        <p>Tidak perlu tunggu jam kerja admin. SIBIRO selalu online untuk menjawab pertanyaanmu.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="feature-icon">🧠</div>
+        <h3>AI Penyederhana Bahasa</h3>
+        <p>Teknologi NLP menganalisis konteks pertanyaan dan memberikan jawaban yang relevan dan jelas.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+        <div class="feature-icon">🔍</div>
+        <h3>Pencarian Cepat Dokumen</h3>
+        <p>Temukan informasi spesifik dari ratusan halaman dokumen kampus dalam hitungan detik.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="600">
+        <div class="feature-icon">🛡️</div>
+        <h3>Informasi Valid & Terstruktur</h3>
+        <p>Semua informasi diverifikasi dari sumber resmi UPN Veteran Jawa Timur yang terpercaya.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       HOW IT WORKS
+  ═══════════════════════════════════════ -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Teknologi AI</span>
+        <h2 class="section-title">Bagaimana SIBIRO Bekerja?</h2>
+        <p class="section-subtitle">Proses cerdas dari dokumen PDF hingga jawaban yang mudah dipahami</p>
+      </div>
+
+      <div class="workflow-steps">
+        <div class="workflow-step" data-aos="fade-up" data-aos-delay="100">
+          <div class="step-number">01</div>
+          <div class="step-icon-wrap">
+            <div class="step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#00D68F" stroke-width="2"/>
+                <polyline points="14 2 14 8 20 8" stroke="#00D68F" stroke-width="2"/>
+                <line x1="16" y1="13" x2="8" y2="13" stroke="#00D68F" stroke-width="2"/>
+                <line x1="16" y1="17" x2="8" y2="17" stroke="#00D68F" stroke-width="2"/>
+                <polyline points="10 9 9 9 8 9" stroke="#00D68F" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+          <h3>Upload PDF Regulasi</h3>
+          <p>Dokumen resmi kampus — SK Rektor, SOP, Panduan Beasiswa — diunggah ke sistem SIBIRO</p>
+        </div>
+
+        <div class="workflow-arrow" data-aos="fade-up" data-aos-delay="150">
+          <svg width="40" height="20" viewBox="0 0 40 20" fill="none">
+            <path d="M0 10H36M30 4L38 10L30 16" stroke="#00D68F" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="workflow-step" data-aos="fade-up" data-aos-delay="200">
+          <div class="step-number">02</div>
+          <div class="step-icon-wrap">
+            <div class="step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="#00D68F" stroke-width="2"/>
+                <path d="M12 6v6l4 2" stroke="#00D68F" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <h3>AI NLP Processing</h3>
+          <p>Sistem NLP mengekstrak, mengindeks, dan memahami seluruh konten dokumen secara semantik</p>
+        </div>
+
+        <div class="workflow-arrow" data-aos="fade-up" data-aos-delay="250">
+          <svg width="40" height="20" viewBox="0 0 40 20" fill="none">
+            <path d="M0 10H36M30 4L38 10L30 16" stroke="#00D68F" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="workflow-step" data-aos="fade-up" data-aos-delay="300">
+          <div class="step-number">03</div>
+          <div class="step-icon-wrap">
+            <div class="step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#00D68F" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <h3>Penyederhanaan Bahasa</h3>
+          <p>Bahasa formal birokrasi diterjemahkan menjadi bahasa santai yang mudah dimengerti mahasiswa</p>
+        </div>
+
+        <div class="workflow-arrow" data-aos="fade-up" data-aos-delay="350">
+          <svg width="40" height="20" viewBox="0 0 40 20" fill="none">
+            <path d="M0 10H36M30 4L38 10L30 16" stroke="#00D68F" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="workflow-step" data-aos="fade-up" data-aos-delay="400">
+          <div class="step-number">04</div>
+          <div class="step-icon-wrap">
+            <div class="step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="#00D68F" stroke-width="2" stroke-linecap="round"/>
+                <polyline points="22 4 12 14.01 9 11.01" stroke="#00D68F" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <h3>Jawaban Mudah Dipahami</h3>
+          <p>Mahasiswa mendapatkan panduan langkah-langkah praktis dengan sumber referensi yang jelas</p>
+        </div>
+      </div>
+
+      <div class="nlp-visual" data-aos="fade-up" data-aos-delay="200">
+        <div class="nlp-image-wrap">
+          <div class="nlp-glow"></div>
+          <img src="nlp_diagram.png" alt="NLP Processing Diagram" class="nlp-image" />
+        </div>
+        <div class="nlp-text" data-aos="fade-left" data-aos-delay="300">
+          <h3>Teknologi NLP yang Memahami Konteks</h3>
+          <p>SIBIRO menggunakan Natural Language Processing untuk memahami pertanyaan mahasiswa secara kontekstual — bukan sekadar keyword matching, tapi benar-benar memahami maksud pertanyaan.</p>
+          <ul class="nlp-features-list">
+            <li><span class="check-icon">✓</span> Semantic search berbasis embeddings</li>
+            <li><span class="check-icon">✓</span> Context-aware answer generation</li>
+            <li><span class="check-icon">✓</span> Source citation dari dokumen resmi</li>
+            <li><span class="check-icon">✓</span> Multi-document cross-referencing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 2: CHAT INTERFACE
+  ═══════════════════════════════════════ -->
+  <section class="chat-section" id="chat">
+    <div class="section-container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Interface</span>
+        <h2 class="section-title">Chat Interface SIBIRO</h2>
+        <p class="section-subtitle">Pengalaman chat yang intuitif, nyaman, dan sangat mudah digunakan</p>
+      </div>
+
+      <div class="chat-demo-wrapper" data-aos="fade-up" data-aos-delay="200">
+        <!-- Chat App -->
+        <div class="chat-app">
+          <!-- Sidebar -->
+          <aside class="chat-sidebar" id="chatSidebar">
+            <div class="sidebar-header">
+              <div class="sidebar-logo">
+                <div class="logo-icon-sm">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#00D68F" stroke-width="2.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span>SIBIRO</span>
+              </div>
+              <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+            </div>
+
+            <button class="new-chat-btn" onclick="resetChat()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              Obrolan Baru
+            </button>
+
+            <div class="sidebar-section">
+              <span class="sidebar-section-title">Riwayat Hari Ini</span>
+              <div class="sidebar-item active" onclick="loadConversation('pmw')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2"/></svg>
+                Cara ganti skema PMW
+              </div>
+              <div class="sidebar-item" onclick="loadConversation('beasiswa')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2"/></svg>
+                Syarat Beasiswa KIP
+              </div>
+              <div class="sidebar-item" onclick="loadConversation('krs')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2"/></svg>
+                Pengisian KRS Semester Genap
+              </div>
+            </div>
+
+            <div class="sidebar-section">
+              <span class="sidebar-section-title">Kategori Dokumen</span>
+              <div class="sidebar-item cat-item" onclick="quickAsk('SK Rektor')">
+                <span>📋</span> Kumpulan SK Kampus
+              </div>
+              <div class="sidebar-item cat-item" onclick="quickAsk('Beasiswa')">
+                <span>🎓</span> Beasiswa
+              </div>
+              <div class="sidebar-item cat-item" onclick="quickAsk('PMW')">
+                <span>💼</span> PMW
+              </div>
+              <div class="sidebar-item cat-item" onclick="quickAsk('MBKM')">
+                <span>🌐</span> Bantuan Akademik
+              </div>
+              <div class="sidebar-item cat-item" onclick="quickAsk('Administrasi')">
+                <span>📂</span> FAQ Administrasi
+              </div>
+            </div>
+
+            <div class="sidebar-footer">
+              <div class="user-profile-sidebar">
+                <div class="user-avatar-sm">KP</div>
+                <div class="user-info-sm">
+                  <span class="user-name-sm">Kaka Putra</span>
+                  <span class="user-prodi-sm">Sistem Informasi</span>
+                </div>
+              </div>
+              <button class="settings-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                Pengaturan
+              </button>
+            </div>
+          </aside>
+
+          <!-- Main Chat -->
+          <main class="chat-main">
+            <!-- Top Bar -->
+            <div class="chat-topbar">
+              <div class="topbar-left">
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <div class="chat-title-area">
+                  <div class="ai-status-dot"></div>
+                  <span class="chat-page-title">SIBIRO AI</span>
+                  <span class="chat-status-badge">Online</span>
+                </div>
+              </div>
+              <div class="topbar-right">
+                <button class="topbar-btn" title="Cari Riwayat">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <div class="user-profile">
+                  <div class="user-avatar">KP</div>
+                  <div class="user-info">
+                    <span class="user-name">Kaka Putra</span>
+                    <span class="user-prodi">Sistem Informasi</span>
+                  </div>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <polyline points="6 9 12 15 18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="chat-messages" id="chatMessages">
+              <!-- Bot Welcome -->
+              <div class="message bot-message" id="welcomeMsg">
+                <div class="bot-avatar">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#00D68F" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="message-content">
+                  <div class="message-bubble bot-bubble">
+                    <p class="message-text">Halo 👋 Aku <strong>SIBIRO</strong>.</p>
+                    <p class="message-text">Asisten birokrasi pintar UPN Veteran Jawa Timur.</p>
+                    <p class="message-text">Ada aturan kampus, syarat beasiswa, atau administrasi yang bikin kamu pusing hari ini? 😊</p>
+                  </div>
+                  <div class="quick-replies" id="quickReplies">
+                    <button class="quick-reply-btn" onclick="sendQuickReply('Syarat Beasiswa')">🎓 Syarat Beasiswa</button>
+                    <button class="quick-reply-btn" onclick="sendQuickReply('PMW')">💼 PMW</button>
+                    <button class="quick-reply-btn" onclick="sendQuickReply('Izin Kegiatan')">📋 Izin Kegiatan</button>
+                    <button class="quick-reply-btn" onclick="sendQuickReply('Magang MBKM')">🌐 Magang MBKM</button>
+                    <button class="quick-reply-btn" onclick="sendQuickReply('SKS & KRS')">📚 SKS & KRS</button>
+                  </div>
+                  <span class="message-time">Sekarang</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input-area">
+              <div class="chat-input-wrapper">
+                <div class="input-actions-left">
+                  <button class="input-action-btn" title="Lampirkan File" onclick="handleAttachment()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                </div>
+                <textarea
+                  id="chatInput"
+                  class="chat-input"
+                  placeholder="Tanya apa saja tentang birokrasi UPN..."
+                  rows="1"
+                  onkeydown="handleKeyDown(event)"
+                  oninput="autoResize(this)"
+                ></textarea>
+                <div class="input-actions-right">
+                  <button class="input-action-btn" title="Voice Input" id="voiceBtn" onclick="toggleVoice()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" stroke="currentColor" stroke-width="2"/>
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                      <line x1="12" y1="19" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                      <line x1="8" y1="23" x2="16" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                  <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <line x1="22" y1="2" x2="11" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <p class="input-disclaimer">SIBIRO memberikan informasi berdasarkan dokumen resmi UPN Veteran Jawa Timur. Verifikasi tetap diperlukan untuk keputusan penting.</p>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SECTION 3: SMART DOCUMENT SYSTEM
+  ═══════════════════════════════════════ -->
+  <section class="documents-section" id="documents">
+    <div class="blob blob-4"></div>
+    <div class="blob blob-5"></div>
+
+    <div class="section-container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Knowledge Base</span>
+        <h2 class="section-title">Smart Document System</h2>
+        <p class="section-subtitle">
+          SIBIRO membaca dan memahami seluruh dokumen resmi kampus menggunakan teknologi AI dan Natural Language Processing
+          untuk memberikan jawaban yang akurat namun tetap mudah dipahami mahasiswa.
+        </p>
+      </div>
+
+      <div class="doc-system-grid">
+        <!-- Upload Area -->
+        <div class="doc-upload-area" data-aos="fade-right" data-aos-delay="100">
+          <div class="upload-zone" id="uploadZone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+            <div class="upload-icon-wrap">
+              <div class="upload-pulse"></div>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="#00D68F" stroke-width="2" stroke-linecap="round"/>
+                <polyline points="17 8 12 3 7 8" stroke="#00D68F" stroke-width="2" stroke-linecap="round"/>
+                <line x1="12" y1="3" x2="12" y2="15" stroke="#00D68F" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Drag & Drop PDF Dokumen</h3>
+            <p>Unggah dokumen regulasi kampus untuk diindeks AI</p>
+            <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+              Pilih File PDF
+            </button>
+            <input type="file" id="fileInput" accept=".pdf" style="display:none" onchange="handleFileUpload(event)" />
+            <span class="upload-hint">Mendukung: PDF, maksimal 50MB</span>
+          </div>
+
+          <!-- Processing animation -->
+          <div class="processing-visual" id="processingVisual">
+            <div class="process-step-item active" id="step1">
+              <div class="process-dot"></div>
+              <span>Parsing PDF Structure</span>
+              <div class="process-bar"><div class="process-fill" style="width: 100%"></div></div>
+            </div>
+            <div class="process-step-item" id="step2">
+              <div class="process-dot"></div>
+              <span>Text Extraction & Chunking</span>
+              <div class="process-bar"><div class="process-fill" style="width: 0%"></div></div>
+            </div>
+            <div class="process-step-item" id="step3">
+              <div class="process-dot"></div>
+              <span>Semantic Embedding</span>
+              <div class="process-bar"><div class="process-fill" style="width: 0%"></div></div>
+            </div>
+            <div class="process-step-item" id="step4">
+              <div class="process-dot"></div>
+              <span>Knowledge Indexing</span>
+              <div class="process-bar"><div class="process-fill" style="width: 0%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Indexed Documents -->
+        <div class="doc-indexed-area" data-aos="fade-left" data-aos-delay="200">
+          <div class="indexed-header">
+            <h3>Dokumen Terindeks</h3>
+            <span class="indexed-count">47 Dokumen</span>
+          </div>
+          <div class="indexed-docs-list">
+            <div class="indexed-doc-item" data-aos="fade-left" data-aos-delay="300">
+              <div class="doc-file-icon pdf">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/>
+                  <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="doc-info">
+                <span class="doc-name">SK Rektor.pdf</span>
+                <span class="doc-meta">2.4 MB • Bab 12 Pasal 48</span>
+              </div>
+              <div class="doc-status indexed">
+                <span class="status-dot-green"></span>
+                AI Indexed ✓
+              </div>
+            </div>
+
+            <div class="indexed-doc-item" data-aos="fade-left" data-aos-delay="350">
+              <div class="doc-file-icon pdf">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/>
+                  <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="doc-info">
+                <span class="doc-name">Pedoman PMW.pdf</span>
+                <span class="doc-meta">1.8 MB • 6 Bab, 34 Halaman</span>
+              </div>
+              <div class="doc-status indexed">
+                <span class="status-dot-green"></span>
+                AI Indexed ✓
+              </div>
+            </div>
+
+            <div class="indexed-doc-item" data-aos="fade-left" data-aos-delay="400">
+              <div class="doc-file-icon pdf">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/>
+                  <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="doc-info">
+                <span class="doc-name">SOP Akademik.pdf</span>
+                <span class="doc-meta">3.1 MB • 28 SOP Prosedur</span>
+              </div>
+              <div class="doc-status indexed">
+                <span class="status-dot-green"></span>
+                AI Indexed ✓
+              </div>
+            </div>
+
+            <div class="indexed-doc-item" data-aos="fade-left" data-aos-delay="450">
+              <div class="doc-file-icon pdf">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/>
+                  <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="doc-info">
+                <span class="doc-name">Panduan Beasiswa.pdf</span>
+                <span class="doc-meta">1.2 MB • 8 Jenis Beasiswa</span>
+              </div>
+              <div class="doc-status indexed">
+                <span class="status-dot-green"></span>
+                AI Indexed ✓
+              </div>
+            </div>
+
+            <div class="indexed-doc-item" data-aos="fade-left" data-aos-delay="500">
+              <div class="doc-file-icon pdf">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/>
+                  <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="doc-info">
+                <span class="doc-name">Perizinan BEM.pdf</span>
+                <span class="doc-meta">856 KB • Alur Perizinan Kegiatan</span>
+              </div>
+              <div class="doc-status indexed">
+                <span class="status-dot-green"></span>
+                AI Indexed ✓
+              </div>
+            </div>
+
+            <div class="indexed-doc-item" data-aos="fade-left" data-aos-delay="550">
+              <div class="doc-file-icon pdf">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/>
+                  <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="doc-info">
+                <span class="doc-name">Regulasi Akademik.pdf</span>
+                <span class="doc-meta">4.2 MB • Regulasi Lengkap 2024</span>
+              </div>
+              <div class="doc-status processing">
+                <span class="status-dot-yellow"></span>
+                Processing...
+              </div>
+            </div>
+          </div>
+
+          <!-- Semantic Search Demo -->
+          <div class="semantic-search-demo" data-aos="fade-up" data-aos-delay="400">
+            <div class="search-demo-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="8" stroke="#00D68F" stroke-width="2"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="#00D68F" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>Semantic Search Aktif</span>
+            </div>
+            <div class="search-query">
+              <span class="search-query-text">"syarat PMW tahun ini"</span>
+              <div class="search-results-mini">
+                <div class="search-result-mini">
+                  <span class="result-score">98%</span>
+                  <span>Panduan PMW — Bab 2 Persyaratan</span>
+                </div>
+                <div class="search-result-mini">
+                  <span class="result-score">94%</span>
+                  <span>SK Rektor — Pasal 12 PMW</span>
+                </div>
+                <div class="search-result-mini">
+                  <span class="result-score">87%</span>
+                  <span>SOP Akademik — Prosedur PMW</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="doc-stats-bar" data-aos="fade-up" data-aos-delay="300">
+        <div class="doc-stat">
+          <span class="doc-stat-num">47</span>
+          <span class="doc-stat-label">Dokumen Aktif</span>
+        </div>
+        <div class="doc-stat-divider"></div>
+        <div class="doc-stat">
+          <span class="doc-stat-num">12,840</span>
+          <span class="doc-stat-label">Paragraf Terindeks</span>
+        </div>
+        <div class="doc-stat-divider"></div>
+        <div class="doc-stat">
+          <span class="doc-stat-num">98.7%</span>
+          <span class="doc-stat-label">Akurasi Jawaban</span>
+        </div>
+        <div class="doc-stat-divider"></div>
+        <div class="doc-stat">
+          <span class="doc-stat-num">&lt; 1.8s</span>
+          <span class="doc-stat-label">Rata-rata Respons</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CTA SECTION
+  ═══════════════════════════════════════ -->
+  <section class="cta-section" data-aos="fade-up">
+    <div class="cta-blob"></div>
+    <div class="cta-container">
+      <h2 data-aos="fade-up">Siap Mulai Obrolan?</h2>
+      <p data-aos="fade-up" data-aos-delay="100">Bergabung dengan ribuan mahasiswa UPN yang sudah merasakan manfaat SIBIRO. Birokrasi kampus tidak perlu membingungkan.</p>
+      <div class="cta-actions" data-aos="fade-up" data-aos-delay="200">
+        <button class="btn-primary btn-large" onclick="showChat()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          Mulai Obrolan Gratis
+        </button>
+        <button class="btn-outline btn-large" onclick="scrollToSection('how-it-works')">Pelajari Lebih Lanjut</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-logo-area">
+        <div class="nav-logo">
+          <div class="logo-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#00D68F" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="logo-text">SIBIRO</span>
+          <span class="logo-badge">AI</span>
+        </div>
+        <p>Sistem Birokrasi Pintar UPN Veteran Jawa Timur</p>
+      </div>
+      <div class="footer-links">
+        <span>© 2024 SIBIRO — UPN Veteran Jawa Timur</span>
+        <span>|</span>
+        <a href="#">Kebijakan Privasi</a>
+        <span>|</span>
+        <a href="#">Hubungi Kami</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
